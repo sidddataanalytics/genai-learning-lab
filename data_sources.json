@@ -1,7 +1,9 @@
 [
   {
     "name": "bcbs239",
-    "url": "https://www.bis.org/publ/bcbs239.pdf",
-    "licence_note": "Basel Committee on Banking Supervision, 'Principles for effective risk data aggregation and risk reporting' (BCBS 239), January 2013. Freely published by the Bank for International Settlements (BIS). BIS copyright: brief excerpts may be reproduced provided the source is stated. Downloaded for personal study only; the file itself is not committed to Git."
+    "url": "https://www.bis.org/publications/201301-guidelines-principles-effective-risk-data-aggregation-and-risk-reporting.pdf",
+    "terms_url": "https://www.bis.org/about/terms-conditions#copyright-and-permissions",
+    "retrieved": "2026-12-17",
+    "licence_note": "Basel Committee on Banking Supervision, 'Principles for effective risk data aggregation and risk reporting' (BCBS 239), January 2013, published by the Bank for International Settlements (BIS). BIS terms (see terms_url): BIS material may be used for non-commercial purposes only. A limited extract may be reproduced, citing the BIS as the source: up to 400 words of text (or two tables or graphs), and never more than 10% of the publication. Anything beyond that needs written permission from the BIS. Downloaded here for personal, non-commercial study; the file is not committed to Git."
   }
 ]

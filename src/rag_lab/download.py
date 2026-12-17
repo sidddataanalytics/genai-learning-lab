@@ -45,12 +45,30 @@ def load_sources(path=SOURCES_FILE):
     return sources
 
 
+def is_pdf(data):
+    """Return True if the bytes look like a PDF file.
+
+    Every PDF file begins with the four characters %PDF, like a record
+    type code at the start of a file. A web page begins with something
+    else, such as <!DOCTYPE html>.
+    """
+    return data.startswith(b"%PDF")
+
+
 def download_source(source, out_dir=RAW_DIR):
     """Save one document into out_dir (data/raw/ by default).
 
     The file keeps the name from the end of its URL, for example
     bcbs239.pdf. If that file is already there, nothing is downloaded,
     so running the command twice is safe and quick.
+
+    For a URL ending in .pdf, the content is checked first: every real
+    PDF file starts with the characters %PDF. If a website moves a file,
+    the old URL often leads to a web page instead, and that page must
+    not be saved as if it were the PDF. So:
+      - a downloaded reply that isn't a PDF raises ValueError;
+      - a file already in out_dir that isn't a real PDF (for example a
+        web page saved by an earlier run) is downloaded again.
     Returns the path of the saved file.
     """
     out_dir = Path(out_dir)
@@ -60,10 +78,17 @@ def download_source(source, out_dir=RAW_DIR):
     file_name = Path(urlparse(source["url"]).path).name
     out_path = out_dir / file_name
 
-    # Skip: the file was downloaded on an earlier run.
+    # Only URLs ending in .pdf get the %PDF check.
+    expect_pdf = file_name.lower().endswith(".pdf")
+
+    # Skip: the file was downloaded on an earlier run. But don't trust a
+    # "PDF" that isn't one: fall through and download it again.
     if out_path.exists():
-        print(f"skip   {out_path} (already downloaded)")
-        return out_path
+        if expect_pdf and not is_pdf(out_path.read_bytes()):
+            print(f"redo   {out_path} (not a real PDF; downloading again)")
+        else:
+            print(f"skip   {out_path} (already downloaded)")
+            return out_path
 
     # Fetch the file. timeout stops it waiting forever;
     # raise_for_status() stops with an error on a bad reply (e.g. 404).
@@ -74,12 +99,22 @@ def download_source(source, out_dir=RAW_DIR):
     )
     response.raise_for_status()
 
+    # Check BEFORE saving: a moved file often leads to a web page, which
+    # the server sends with a normal "200 OK", so raise_for_status()
+    # doesn't notice.
+    if expect_pdf and not is_pdf(response.content):
+        raise ValueError(
+            "got a web page, not a PDF: check the URL in data_sources.json "
+            f"({source['url']})"
+        )
+
     # Write to a temporary ".part" file first, then rename it. If the
     # program stops half-way, no broken file is left under the real name
     # (which the "skip" check above would otherwise trust next time).
+    # replace() also overwrites a bad file from an earlier run.
     part_path = out_path.with_name(out_path.name + ".part")
     part_path.write_bytes(response.content)
-    part_path.rename(out_path)
+    part_path.replace(out_path)
 
     print(f"saved  {out_path}")
     return out_path

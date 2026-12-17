@@ -51,6 +51,7 @@ The tests use a fake embedding, letter counts of `a`, `b` and `c`, so you can wo
 |---|---|---|
 | `aaaa` | [4, 0, 0] | all "a" |
 | `bbbb` | [0, 4, 0] | all "b" |
+| `cccc` | [0, 0, 4] | all "c" |
 | `aab` (query) | [2, 1, 0] | mostly "a", some "b" |
 
 So for `aab`, the order is `aaaa` (smallest angle), then `bbbb`, then `cccc` (at right angles: nothing in common). That's what `test_results_are_closest_first` checks.
@@ -109,7 +110,7 @@ You should see 10 failures, each with `NotImplementedError: TODO: learner implem
 
 As with `sentence-transformers`, import `chromadb` **inside** each function, not at the top of the file, so the rest of the project still works on a machine without it.
 
-**Dependency:** `build_index` and `search` call `embed_texts` from `src/rag_lab/embedder.py`. The tests only need its fake-`embed_fn` path, so finish steps 1 to 7 of [chunking_embeddings.md](chunking_embeddings.md) first. (That guide and `embedder.py` arrive with the chunking and embedding pull request; merge that one before this.) You don't need the real model for this step.
+**Dependency:** `build_index` and `search` call `embed_texts` from `src/rag_lab/embedder.py`. The tests only need its fake-`embed_fn` path, so finish steps 1 to 7 of [chunking_embeddings.md](chunking_embeddings.md) first. You don't need the real model for this step.
 
 ---
 
