@@ -1,0 +1,20 @@
+[
+  {
+    "question": "FICTIONAL EXAMPLE: How often does the made-up Example Data Handbook say its data dictionary is reviewed?",
+    "expected_source": "example-handbook",
+    "expected_page": 2,
+    "note": "Placeholder only. 'example-handbook' is an invented document that does not exist. Replace these items with your own questions written from the BCBS 239 text."
+  },
+  {
+    "question": "FICTIONAL EXAMPLE: Who signs off a new report in the made-up Example Data Handbook?",
+    "expected_source": "example-handbook",
+    "expected_page": 5,
+    "note": "Placeholder only. Shows the format: question, document name, page number."
+  },
+  {
+    "question": "FICTIONAL EXAMPLE: What does the made-up Example Data Handbook say happens when a figure is late?",
+    "expected_source": "example-handbook",
+    "expected_page": 9,
+    "note": "Placeholder only. Pages count from 1, as in the '--- page N ---' markers."
+  }
+]
