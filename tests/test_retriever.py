@@ -6,6 +6,9 @@ afterwards. The whole file is skipped until chromadb is installed.
 They fail with NotImplementedError until you write the two functions.
 """
 
+import importlib
+import sys
+
 import pytest
 
 pytest.importorskip("chromadb")
@@ -88,3 +91,64 @@ def test_search_before_build_raises_lookup_error():
 def test_build_with_no_chunks_raises_value_error():
     with pytest.raises(ValueError):
         build_index([], embed_fn=letter_counts)
+
+
+# Proves vectors are compared by cosine distance (direction), not by
+# straight-line distance: "aaaa" points the same way as "a", but is
+# nearer to "aaaab" in a straight line.
+def test_uses_cosine_distance():
+    build_index(["a", "aaaab"], embed_fn=letter_counts)
+    assert search("aaaa", k=1, embed_fn=letter_counts) == ["a"]
+
+
+# Proves the store is written inside CHROMA_DIR as it is when the
+# function runs (the test's temporary folder), not in the project folder.
+def test_writes_inside_chroma_dir():
+    build_index(CHUNKS, embed_fn=letter_counts)
+    assert retriever.CHROMA_DIR.exists()
+
+
+# Proves the caller's chunks list is left exactly as it was after building.
+def test_build_does_not_change_callers_list():
+    chunks = ["cccc", "aaaa", "bbbb"]
+    build_index(chunks, embed_fn=letter_counts)
+    assert chunks == ["cccc", "aaaa", "bbbb"]
+
+
+# Proves rag_lab.retriever imports when chromadb is missing, i.e. the
+# library is imported inside the functions, not at the top. (This one
+# already passes; keep it passing when you implement. Like the rest of
+# this file, it is skipped until chromadb is installed.)
+def test_module_imports_without_chromadb(monkeypatch):
+    monkeypatch.setitem(sys.modules, "chromadb", None)
+    importlib.reload(retriever)
+
+
+# Proves the embed_fn you pass is the one used: once with all the chunks
+# when building, and once with the query when searching.
+def test_uses_given_embed_fn_for_build_and_search():
+    calls = []
+
+    def recording_fn(texts):
+        calls.append(list(texts))
+        return letter_counts(texts)
+
+    build_index(CHUNKS, embed_fn=recording_fn)
+    search("aa", k=1, embed_fn=recording_fn)
+    assert calls == [CHUNKS, ["aa"]]
+
+
+# Proves your own vectors are handed to Chroma: building and searching
+# still work when Chroma's built-in embedding model is made to fail.
+def test_never_uses_chromas_own_model(monkeypatch):
+    from chromadb.api.types import DefaultEmbeddingFunction
+    from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
+
+    def must_not_be_called(self, input):
+        raise AssertionError("Chroma's own embedding model should not be used")
+
+    monkeypatch.setattr(DefaultEmbeddingFunction, "__call__", must_not_be_called)
+    monkeypatch.setattr(ONNXMiniLM_L6_V2, "__call__", must_not_be_called)
+
+    build_index(CHUNKS, embed_fn=letter_counts)
+    assert search("aa", k=1, embed_fn=letter_counts) == ["aaaa"]

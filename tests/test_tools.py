@@ -4,6 +4,8 @@ The calculator and search_documents tests fail with NotImplementedError
 until you write those functions.
 """
 
+import builtins
+
 import pytest
 
 from rag_lab.tools import TOOLS, calculator, search_documents
@@ -67,3 +69,43 @@ def test_search_documents_no_results():
 def test_tools_describes_both_tools():
     assert set(TOOLS) == {"calculator", "search_documents"}
     assert all(isinstance(d, str) and d for d in TOOLS.values())
+
+
+# Proves the calculator never hands the text to Python's eval(): it still
+# answers when eval is replaced by a function that fails.
+def test_calculator_does_not_use_eval(monkeypatch):
+    def no_eval(*args, **kwargs):
+        raise AssertionError("calculator must not use eval()")
+
+    monkeypatch.setattr(builtins, "eval", no_eval)
+    assert calculator("2 + 3") == "5"
+
+
+# Proves a chain of - or / is worked out left to right:
+# (8 - 2) - 1, not 8 - (2 - 1).
+@pytest.mark.parametrize("expression, expected", [
+    ("8 - 2 - 1", "5"),
+    ("8 / 4 / 2", "1.0"),
+])
+def test_calculator_works_left_to_right(expression, expected):
+    assert calculator(expression) == expected
+
+
+# Proves two numbers with only a space between them are refused, instead
+# of being read as one number (23).
+def test_calculator_rejects_numbers_separated_by_space():
+    with pytest.raises(ValueError):
+        calculator("2 3")
+
+
+# Proves the query reaches search_fn exactly as given: capitals and extra
+# spaces are not changed.
+def test_search_documents_passes_query_unchanged():
+    calls = []
+
+    def recording_search(query):
+        calls.append(query)
+        return ["A passage"]
+
+    search_documents("  Risk DATA ", recording_search)
+    assert calls == ["  Risk DATA "]

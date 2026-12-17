@@ -6,6 +6,7 @@ They fail with NotImplementedError until you write embed_texts.
 
 import importlib
 import sys
+import types
 
 from rag_lab import embedder
 from rag_lab.embedder import embed_texts
@@ -57,3 +58,63 @@ def test_empty_list_does_not_call_embed_fn():
 def test_module_imports_without_sentence_transformers(monkeypatch):
     monkeypatch.setitem(sys.modules, "sentence_transformers", None)
     importlib.reload(embedder)
+
+
+# Proves the caller's list is left exactly as it was, including spaces
+# and capital letters (nothing is changed in place).
+def test_does_not_change_callers_list():
+    texts = ["  Aab ", "CC"]
+    embed_texts(texts, embed_fn=letter_counts)
+    assert texts == ["  Aab ", "CC"]
+
+
+# Proves a blank text still gets its own vector, so the vectors stay
+# lined up with the texts.
+def test_blank_text_still_gets_a_vector():
+    result = embed_texts(["ab", "", "c"], embed_fn=letter_counts)
+    assert result == [[1.0, 1.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+
+
+class FakeArray:
+    """Stands in for the model's numpy array: not a list, holds ints."""
+
+    def __init__(self, rows):
+        self.rows = rows
+
+    def __len__(self):
+        return len(self.rows)
+
+    def __iter__(self):
+        return iter(self.rows)
+
+    def __getitem__(self, i):
+        return self.rows[i]
+
+    def tolist(self):
+        return [r.tolist() if isinstance(r, FakeArray) else float(r) for r in self.rows]
+
+
+# Proves the default path (no embed_fn) asks for the all-MiniLM-L6-v2
+# model and converts its array into plain lists of floats. A fake
+# sentence_transformers module is used, so nothing is downloaded.
+def test_default_uses_minilm_and_converts(monkeypatch):
+    asked_for = []
+
+    class FakeSentenceTransformer:
+        def __init__(self, model_name, *args, **kwargs):
+            asked_for.append(model_name)
+
+        def encode(self, texts, *args, **kwargs):
+            return FakeArray([FakeArray([len(t), 1]) for t in texts])
+
+    fake_module = types.ModuleType("sentence_transformers")
+    fake_module.SentenceTransformer = FakeSentenceTransformer
+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_module)
+
+    result = embed_texts(["ab", "c"])
+
+    assert asked_for and asked_for[0].endswith("all-MiniLM-L6-v2")
+    assert result == [[2.0, 1.0], [1.0, 1.0]]
+    assert type(result) is list
+    assert all(type(v) is list for v in result)
+    assert all(type(x) is float for v in result for x in v)

@@ -138,3 +138,28 @@ def test_default_max_steps_is_five():
 
     assert answer.startswith("Stopped:")
     assert len(llm.seen) == 5
+
+
+# Proves the stored request matches a fresh copy of the model's reply, so
+# a reply changed in place (e.g. a field removed) is noticed.
+def test_assistant_message_matches_reply_exactly():
+    llm = ScriptedLLM([
+        {"action": "tool", "name": "calculator", "input": "2 + 3"},
+        {"action": "final", "answer": "It is 5"},
+    ])
+
+    run_agent("What is 2 + 3?", llm, fake_tools([]))
+
+    expected = {"action": "tool", "name": "calculator", "input": "2 + 3"}
+    assert llm.seen[1][-2] == {"role": "assistant", "content": expected}
+
+
+# Proves the step-limit message says how many steps were allowed.
+def test_stop_message_mentions_step_limit():
+    keep_searching = {"action": "tool", "name": "search_documents", "input": "BCBS 239"}
+    llm = ScriptedLLM([keep_searching] * 10)
+
+    answer = run_agent("Summarise BCBS 239", llm, fake_tools([]), max_steps=3)
+
+    assert answer.startswith("Stopped:")
+    assert "3" in answer
