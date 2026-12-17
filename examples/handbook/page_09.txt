@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 9. Late or missing data
+
+Reports depend on data feeds arriving on time. This page says what to do when they don't.
+
+A feed counts as late if it has not arrived two hours after its scheduled time. The Data Steward for the feed must then tell the users of every report that depends on it, so that no one relies on figures that are out of date without knowing it.
+
+A report may run using the previous day's figures, but only if every page of the report is marked PROVISIONAL. The marking may be removed only after the report has been run again with the current figures.
+
+Missing values must never be replaced with zeros, because a zero looks like a real figure. A missing value may be replaced with an estimate only if the Data Owner approves, and every estimated value must be labelled as an estimate in the report.
+
+If the same feed is late on three days in a row, the Data Steward raises it as a data incident, following page 7 of this handbook.

@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 6. Quality thresholds
+
+Every dataset used in a report is checked against quality thresholds. The checks run automatically every night at 02:00, before the morning reports are produced.
+
+Completeness measures how many of the expected records arrived. A dataset passes if at least 98.5% of the expected records are present. Between 97% and 98.5% the dataset is marked amber: reports still run, but each one carries a warning. Below 97% the dataset is marked red, and the reports that use it are held back until the Data Steward has investigated.
+
+Accuracy is measured by sampling. Each month, 200 records are picked at random and compared with the source documents. The error rate must stay under 0.5%.
+
+Each dataset's result appears on the quality dashboard, with its colour and a short history. A dataset that is amber or red for five nights in a row is reported to its Data Owner.
+
+Thresholds can be changed only by the Data Governance Committee, and every change must be written into this handbook.

@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 1. Purpose and data ownership
+
+This handbook sets out how the Example Company looks after its data. It applies to every employee, contractor and supplier who creates, changes or uses company data. Version 3.2 of the handbook took effect on 1 March 2026.
+
+Every dataset has exactly one Data Owner. The Data Owner must be a head of department, because only someone at that level can decide how the data may be used and pay for fixing it. A new dataset must have a named Data Owner within 10 working days of being created. Until an owner is named, the dataset may not be used in any report.
+
+A Data Owner may hand day-to-day care of a dataset to a Data Steward, but stays accountable for it. Accountability cannot be delegated.
+
+The Data Governance Office keeps the ownership register, which lists every dataset with its Data Owner and Data Steward. The register is checked once a year, every November, and any dataset without a current owner is reported to the Data Governance Committee.
+
+Questions about this handbook go to the Data Governance Office.

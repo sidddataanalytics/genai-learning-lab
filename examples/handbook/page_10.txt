@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 10. Escalation
+
+Most data problems are solved by the people closest to them. When they are not, this page says who decides, and how fast.
+
+There are three levels. A problem goes first to the Data Steward, who has two working days to solve it or pass it on. Next it goes to the Data Owner, who has a further four working days. If it is still not solved, it goes to the Data Governance Committee.
+
+The Data Governance Committee is chaired by the Chief Data Officer and includes the heads of Finance, Risk and Technology. It meets on the last Thursday of each month. Urgent problems may be raised by email to the chair at any time, and the chair decides whether to call an extra meeting.
+
+A decision of the Committee is final for questions about data. A disagreement that also involves money or customers, and that the Committee cannot settle, goes to the Executive Risk Forum.
+
+Every escalation, with its outcome, is written down in the escalation log, so that repeated problems can be spotted.

@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 7. Reporting data incidents
+
+A data incident is anything that makes data wrong, lost, late beyond the agreed limits, or seen by someone who should not see it.
+
+Anyone who discovers a data incident must report it within 24 hours of discovery, using the incident form on the Data Governance Office intranet page. Report it even if you are not sure it is an incident: a report that turns out to be nothing costs little.
+
+Incidents have four severity levels, from 1 (most serious) to 4 (least serious). Severity 1 covers incidents that affect customers or figures sent to a regulator. For a severity 1 incident, the person reporting it must also telephone the duty manager within one hour of discovery.
+
+The Data Owner of the affected data leads the response. A root cause review must be finished within 15 working days of the incident being closed. Its findings, and what was changed to stop it happening again, are added to the lessons-learned log, which any employee can read.
+
+Nobody is blamed for reporting an incident they caused.

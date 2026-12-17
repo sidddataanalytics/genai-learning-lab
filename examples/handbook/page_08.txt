@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 8. How long data is kept
+
+Data is kept for as long as it is needed and the rules require, and no longer. Keeping data too long costs money and raises risk.
+
+Customer transaction records are kept for 7 years. Application logs are kept for 18 months. Marketing contact lists are kept until 2 years after the person was last contacted. Copies of live data made for testing must be deleted within 45 days.
+
+For records kept by the year, the retention period starts at the end of the financial year in which the record was created, not on the day it was created.
+
+A legal hold stops deletion. When the legal team places a hold, the affected data must not be deleted, even if its retention period has ended, until the hold is lifted in writing.
+
+At the end of a retention period, the data is deleted from every copy, including backups. The Records Manager signs a deletion certificate for each batch of deleted data, and the certificates are kept by the Data Governance Office.
