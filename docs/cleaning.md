@@ -80,6 +80,6 @@ These functions need no model and no Chroma, so you can do them at any time. Run
    split_pages  ->  collapse_whitespace (each page)  ->  strip_repeated_lines  ->  fix_hyphenation (each page)  ->  chunk_text
    ```
 
-   Tidy lines compare better, so whitespace is collapsed before looking for repeats. Words are joined last, once headers are no longer in the way. Note that a word split across two *pages* isn't joined, because the pages are kept apart. Keeping pages apart lets you record the page number with each chunk later (roadmap step 6).
+   Tidy lines compare better, so whitespace is collapsed before looking for repeats. Words are joined last, once headers are no longer in the way. Note that a word split across two *pages* isn't joined, because the pages are kept apart. Keeping pages apart lets you record the page number with each chunk later (roadmap step 7, "Keep the source with each chunk").
 
 6. **Check the effect.** Run the same few questions before and after cleaning, using the pipeline or the evaluation step ([evaluate.md](evaluate.md)), and see whether the right passages come back more often.
