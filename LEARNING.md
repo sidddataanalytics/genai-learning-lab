@@ -2,6 +2,8 @@
 
 This guide is for someone who knows RPG on AS400 and drag-and-drop tools like Alteryx, but is new to Python projects. Each folder has one job. Keeping those jobs apart is what makes a project easy to grow and test.
 
+This page is about how the project is laid out. For the Python itself (exceptions, `lambda`, type hints, slicing, pytest and reading a test failure), see [docs/PYTHON_BASICS.md](docs/PYTHON_BASICS.md).
+
 ## First, what RAG will do (the big picture)
 
 RAG means: **find the relevant passages in your own documents, then give them to an LLM along with the question**, so the answer is based on your documents and not only on what the model memorised.

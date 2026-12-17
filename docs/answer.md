@@ -97,6 +97,8 @@ Right now all 14 tests fail with `NotImplementedError: TODO: learner implements 
 
 ## Recommended order
 
+**Python you'll need** (from [PYTHON_BASICS.md](PYTHON_BASICS.md)): [exceptions](PYTHON_BASICS.md#exceptions-raise-try--except) for the empty-question `ValueError`, [reading a small class](PYTHON_BASICS.md#reading-a-small-class-in-a-test) for `FakeLLM` in the tests, [`lambda`](PYTHON_BASICS.md#lambda-a-one-line-function-with-no-name) for the fake `llm` in step 8, [pytest tools](PYTHON_BASICS.md#pytest-tools-parametrize-fixtures-tmp_path-monkeypatch) for `parametrize` and `pytest.raises`, and [how to read a pytest failure](PYTHON_BASICS.md#how-to-read-a-pytest-failure).
+
 1. **Read** the docstrings in `answer.py`, and on paper, write the prompt you would want for one question and the three test passages.
 2. **`build_prompt`, the guard:** raise `ValueError` for an empty or spaces-only question. Make `test_prompt_rejects_empty_question` pass. (Hint: `.strip()`.)
 3. **`build_prompt`, the numbering:** number the passages, one per line, and include the question. Make `test_prompt_numbers_passages_in_order` and `test_prompt_contains_question` pass. (Hint: `enumerate(passages, start=1)`.)

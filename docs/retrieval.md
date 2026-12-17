@@ -116,6 +116,8 @@ As with `sentence-transformers`, import `chromadb` **inside** each function, not
 
 ## Recommended order
 
+**Python you'll need** (from [PYTHON_BASICS.md](PYTHON_BASICS.md)): [exceptions](PYTHON_BASICS.md#exceptions-raise-try--except) for catching Chroma's error and raising `LookupError`, [type hints](PYTHON_BASICS.md#type-hints-labels-not-rules) to read the signatures, [pytest tools](PYTHON_BASICS.md#pytest-tools-parametrize-fixtures-tmp_path-monkeypatch) for the `tmp_path` and `monkeypatch` fixture, and [how to read a pytest failure](PYTHON_BASICS.md#how-to-read-a-pytest-failure).
+
 1. **Read** both docstrings in `retriever.py` and the whole of `tests/test_retriever.py`. Work out the expected order for `aab` on paper using the table above.
 2. **Explore in a notebook first.** Make a persistent client pointed at a scratch folder, create a collection with cosine distance, `add` three items with ids, documents and embeddings you type by hand, and `query` it. Look at the full result: it's a dictionary of lists of lists. Work out which part holds the texts you need.
 3. **The basic `build_index`:** empty-list check, embed, create collection, add. Make `test_build_with_no_chunks_raises_value_error` pass.
