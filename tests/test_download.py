@@ -7,6 +7,7 @@ and `monkeypatch` lets a test swap a real function for a fake one.
 import json
 from pathlib import Path
 
+import pytest
 from pypdf import PdfWriter
 from pypdf.generic import (
     DecodedStreamObject,
@@ -88,7 +89,7 @@ def test_download_saves_file(tmp_path, monkeypatch):
 
 
 def test_download_skips_existing_file(tmp_path, monkeypatch):
-    (tmp_path / "doc.pdf").write_bytes(b"old copy")
+    (tmp_path / "doc.pdf").write_bytes(b"%PDF old copy")
 
     def must_not_be_called(*args, **kwargs):
         raise AssertionError("should not download again")
@@ -98,7 +99,46 @@ def test_download_skips_existing_file(tmp_path, monkeypatch):
 
     saved = download.download_source(source, tmp_path)
 
-    assert saved.read_bytes() == b"old copy"  # untouched
+    assert saved.read_bytes() == b"%PDF old copy"  # untouched
+
+
+class FakeWebPageResponse(FakeResponse):
+    """A reply that is a web page, as when a site has moved a PDF."""
+
+    content = b"<!DOCTYPE html><html>The page about the document</html>"
+
+
+# Proves a web page served for a .pdf URL is refused with a clear error,
+# and nothing is saved (so the next run doesn't trust it).
+def test_download_refuses_web_page_for_pdf_url(tmp_path, monkeypatch):
+    monkeypatch.setattr(download.requests, "get", lambda *a, **k: FakeWebPageResponse())
+    source = {"name": "doc", "url": "https://example.org/files/doc.pdf"}
+
+    with pytest.raises(ValueError, match="got a web page, not a PDF"):
+        download.download_source(source, tmp_path)
+
+    assert list(tmp_path.iterdir()) == []  # no doc.pdf, no doc.pdf.part
+
+
+# Proves a bad "PDF" left by an earlier run is downloaded again and replaced.
+def test_download_replaces_existing_file_that_is_not_a_pdf(tmp_path, monkeypatch):
+    (tmp_path / "doc.pdf").write_bytes(FakeWebPageResponse.content)
+    monkeypatch.setattr(download.requests, "get", lambda *a, **k: FakeResponse())
+    source = {"name": "doc", "url": "https://example.org/files/doc.pdf"}
+
+    saved = download.download_source(source, tmp_path)
+
+    assert saved.read_bytes() == b"%PDF-fake"
+
+
+# Proves the %PDF check applies only to URLs ending in .pdf.
+def test_download_non_pdf_url_is_not_checked(tmp_path, monkeypatch):
+    monkeypatch.setattr(download.requests, "get", lambda *a, **k: FakeWebPageResponse())
+    source = {"name": "page", "url": "https://example.org/files/page.html"}
+
+    saved = download.download_source(source, tmp_path)
+
+    assert saved.read_bytes() == FakeWebPageResponse.content
 
 
 def test_pdf_to_text_returns_one_string_per_page(tmp_path):

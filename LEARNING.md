@@ -42,9 +42,11 @@ These files aren't uploaded to GitHub (see `.gitignore`), because data can be la
 
 The code lives in `src/rag_lab/`. In Python, a folder of code files is called a **package**, and `rag_lab` is the package's name. The `__init__.py` file marks the folder as a package. For now it only holds a version number.
 
-Later, each step of the RAG flow becomes its own file here, for example `load.py`, `chunk.py`, `embed.py` and `retrieve.py`. That's the same as building a workflow from separate tools instead of one huge tool.
+Each step of the RAG flow has its own file here: `download.py`, `chunker.py`, `embedder.py`, `retriever.py` and `answer.py`, plus `tools.py` and `agent.py` for the agent. That's the same as building a workflow from separate tools instead of one huge tool. The [README's status table](README.md#status) shows which ones work so far.
 
-**Why put it under `src/` and not at the top?** It forces you to *install* the package (`pip install -e .`) before using it. Your tests and notebooks then use the code the same way any other program would, which catches mistakes early. The `-e` means "editable": when you change a file, the change takes effect straight away and you don't need to reinstall.
+**Why put it under `src/` and not at the top?** Code under `src/` can't be imported by accident just because you happen to be in the project folder. To use it from a notebook or with `python -m rag_lab.download`, you *install* the package once (`pip install -e .`), and then it works the same way from anywhere. The `-e` means "editable": when you change a file, the change takes effect straight away and you don't need to reinstall.
+
+One exception: `pytest` doesn't need the install step. The line `pythonpath = ["src"]` in `pyproject.toml` tells pytest to look in `src/` by itself. So passing tests don't prove the install worked. Running `python -m rag_lab.download` does.
 
 ---
 
@@ -56,7 +58,7 @@ Later, each step of the RAG flow becomes its own file here, for example `load.py
 | **AS400 analogy** | The test data and test runs you'd do before promoting a program to production, but automated, so they run in seconds every time. |
 | **Alteryx analogy** | The Test tool or a Browse tool you check by eye, turned into a rule the computer checks for you. |
 
-There's one test so far, `test_smoke.py`. It only checks that the package can be loaded. A "smoke test" means: switch it on and see whether smoke comes out.
+Each module in `src/rag_lab/` has its own test file: `test_download.py` for `download.py`, `test_chunker.py` for `chunker.py`, and so on. The first one, `test_smoke.py`, only checks that the package can be loaded. A "smoke test" means: switch it on and see whether smoke comes out.
 
 You run all the tests with the command `pytest`. It finds every file named `test_*.py` and runs every function named `test_*`. Each test uses `assert`, which means "this must be true, or report a failure".
 
@@ -93,7 +95,7 @@ A notebook (`.ipynb` file) is made of **cells**. You run one cell at a time and 
 
 ## Why the libraries are commented out in `requirements.txt`
 
-The RAG libraries are listed but commented out with `#`. Switch each one on when the course reaches that topic, so you always know why each library is there. So far two are switched on, for the download step: `requests` (fetches files from the internet) and `pypdf` (reads text out of PDFs).
+The RAG libraries are listed but commented out with `#`. Switch each one on when the course reaches that topic, so you always know why each library is there. So far two of the RAG libraries are switched on, for the download step: `requests` (fetches files from the internet) and `pypdf` (reads text out of PDFs).
 
 ---
 

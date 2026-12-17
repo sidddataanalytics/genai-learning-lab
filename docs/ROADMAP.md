@@ -17,7 +17,7 @@ What's done and what's left, in the order to do it. Each step builds on the one 
 4. [ ] **Retriever** (`retriever.py`): uncomment `chromadb` in `requirements.txt`, then make `tests/test_retriever.py` pass. Guide: [retrieval.md](retrieval.md).
 5. [ ] **First end-to-end run** in a notebook: chunk BCBS 239, build the index, and search it with a few questions. Check by eye that the passages returned make sense.
 6. [ ] **Keep the source with each chunk**: record the document name and page number with every chunk, so an answer can point to its source.
-7. [ ] **Answer step** (new module, not started): send the question and the retrieved passages to a language model, and return the answer with the passages it used. Put any API key in `.env`, never in code, or use a local model.
+7. [ ] **Answer step** (`answer.py`, stub): make `tests/test_answer.py` pass ([answer.md](answer.md)), then send the question and the retrieved passages to a language model, and return the answer with the passages it used. Put any API key in `.env`, never in code, or use a local model.
 8. [ ] **Tools** (`tools.py`): make `tests/test_tools.py` pass. Guide: [agent.md](agent.md).
 9. [ ] **Agent** (`agent.py`): make `tests/test_agent.py` pass, then connect it to the answer step's model. Guide: [agent.md](agent.md).
 10. [ ] **Check quality**: write 10–20 questions about BCBS 239 with the page each answer should come from, and measure how often the right passage is retrieved.

@@ -1,6 +1,6 @@
 # Agents: letting the model decide what to do next
 
-So far the RAG flow is fixed: you always search, then you always ask the LLM. An **agent** hands that decision to the model. The model looks at the question and decides for itself whether to search the documents, use a calculator, or simply answer.
+In the plain RAG flow, the steps are fixed: you always search, then you always ask the LLM (that's the answer step, [answer.md](answer.md), once you've written it). An **agent** hands that decision to the model. The model looks at the question and decides for itself whether to search the documents, use a calculator, or simply answer.
 
 Everything for this step is in two files, with no logic yet. Each function only says `raise NotImplementedError`:
 

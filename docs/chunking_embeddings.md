@@ -20,7 +20,7 @@ Both functions exist in `src/rag_lab/` but contain no logic yet. Each one only s
 
 ### Why split at all?
 
-- **An LLM can only take so much text at once.** You can't send all 30 pages of BCBS 239 with every question, and even when you could, it's slow and costly.
+- **An LLM can only take so much text at once.** You can't send all 28 pages of BCBS 239 with every question, and even when you could, it's slow and costly.
 - **Search works better on small pieces.** One embedding for a whole document is an average of every topic in it. A chunk about "Principle 6: adaptability" has a clear meaning, so a question about adaptability finds it.
 - **The LLM gets only what's relevant.** You send the 3 or 4 best chunks, not the whole document.
 
