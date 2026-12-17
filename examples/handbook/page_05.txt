@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 5. Sign-off for new reports
+
+A new report may not be shared until it has been signed off. Sign-off confirms that the figures are correct, that the definitions match the data dictionary, and that someone is answerable for the report.
+
+The Report Owner, the person who asked for the report, must sign off. So must the Data Owner of every dataset the report uses. If the report will be shared outside the company, for example with a customer or a regulator, the Chief Data Officer must also sign off.
+
+Before sign-off, the new report runs alongside the old process for two full reporting cycles. Its figures are compared with the old figures, and every difference is explained in writing.
+
+Sign-off is recorded on form RS-1 and stored in the report catalogue. A report without a completed RS-1 is removed from the shared folders.
+
+Sign-off lasts for 12 months. After that, the Report Owner must confirm that the report is still needed and still correct, or the report is retired.

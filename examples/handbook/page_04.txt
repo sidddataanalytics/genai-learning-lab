@@ -1,0 +1,15 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 4. Access reviews
+
+People should be able to see only the data they need for their work. Access is granted for a reason, and checked regularly to make sure the reason still holds.
+
+Every six months, each Data Owner confirms, user by user, who may read or change their datasets. Any access that the Data Owner does not confirm within three weeks of the review starting is removed.
+
+Access that has not been used for 90 days is removed automatically, without waiting for the next review. The user can ask for it again in the usual way.
+
+Privileged access, which allows someone to change data directly or to grant access to others, is reviewed every month by the Information Security team. No one may approve their own privileged access.
+
+When someone leaves the company, all of their access is removed by the end of their last working day. When someone moves to another team, access they no longer need is removed within five working days of the move.
+
+The results of every review are recorded, so that an auditor can see who confirmed each person's access and when.

@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 3. Naming standards
+
+Clear names save time and prevent mistakes. Every table, view and field in the company's data platform must follow these rules.
+
+Names use lower-case letters, digits and underscores only, with words separated by underscores, for example customer_account. Spaces, hyphens and capital letters are not allowed. A name may be at most 40 characters long.
+
+Each table name starts with a prefix showing its layer. Tables copied unchanged from a source system start with raw_. Tables that have been cleaned and checked start with stg_. Tables built for reports start with rpt_. A table without one of these prefixes will be refused by the platform.
+
+Dates inside a name are written as YYYYMMDD, so the first of March 2026 becomes 20260301. Abbreviations may be used only if they appear on the approved list of 120 abbreviations, which the Data Architect keeps. For example, cust for customer is approved, but cstmr is not.
+
+A name that cannot follow these rules needs a written exception from the Data Architect, which is recorded next to the name in the data dictionary.

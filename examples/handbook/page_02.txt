@@ -1,0 +1,13 @@
+FICTIONAL EXAMPLE: This page is from the Example Data Governance Handbook, an invented document about a made-up company. It does not describe any real organisation, person or policy.
+
+Page 2. The data dictionary
+
+The data dictionary describes every field that appears in a company report. It is the single place to look up what a field means, where it comes from and who answers for it.
+
+Each dictionary entry has seven parts: the field name, a plain-language definition, the Data Owner, the source system, the format, the allowed values, and the date the entry was last reviewed.
+
+The dictionary is reviewed every quarter. Each review takes place in the first two weeks of January, April, July and October. During a review, the Data Steward for each field confirms that the definition still matches how the field is really used.
+
+An entry that misses two quarterly reviews in a row is marked "stale". A stale field may still appear in existing reports, but it may not be added to any new report until its entry has been reviewed again.
+
+Changes to an entry, such as a new definition or new allowed values, must be approved by the Dictionary Board. The Dictionary Board meets on the second Tuesday of every month.
