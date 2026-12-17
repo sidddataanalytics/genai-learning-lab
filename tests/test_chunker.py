@@ -65,3 +65,16 @@ def test_rejects_bad_chunk_size(bad_size):
 def test_rejects_overlap_not_smaller_than_size(bad_overlap):
     with pytest.raises(ValueError):
         chunk_text("abcdefgh", 4, bad_overlap)
+
+
+# Proves bad settings are rejected even when the text is empty, so the
+# settings are checked before the empty-text shortcut.
+def test_validates_settings_even_for_empty_text():
+    with pytest.raises(ValueError):
+        chunk_text("", 0, 0)
+
+
+# Proves a chunk made only of spaces is kept: spaces are real characters,
+# and "no empty chunks" only rules out chunks with zero characters.
+def test_keeps_whitespace_only_chunks():
+    assert chunk_text("aa    bb", 2, 0) == ["aa", "  ", "  ", "bb"]

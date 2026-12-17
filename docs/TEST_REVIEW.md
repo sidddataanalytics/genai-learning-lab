@@ -1,3 +1,4 @@
+Status: the proposed tests have been added.
 # Test review: how well do the tests guard the stub modules?
 
 Reviewed on 17 December 2026, against `main` at the merge of pull request #6. Covers `tests/test_chunker.py`, `test_embedder.py`, `test_retriever.py`, `test_tools.py` and `test_agent.py`.
