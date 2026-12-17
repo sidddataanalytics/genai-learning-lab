@@ -2,7 +2,7 @@
 
 A learning project for the BITS Pilani GenAI programme. The goal is a small **Retrieval-Augmented Generation (RAG)** assistant that answers questions about public banking-regulation and data-governance documents, such as the Basel Committee's BCBS 239, and shows the source passage each answer is based on. It's a work in progress, built step by step while learning: so far only the download step works, and the later steps are documented stubs with tests, waiting to be implemented. Nothing here is production software.
 
-> New to this layout? Read [LEARNING.md](LEARNING.md) first. What's left to do is in [docs/ROADMAP.md](docs/ROADMAP.md).
+> New to this layout? Read [LEARNING.md](LEARNING.md) first. New to Python? [docs/PYTHON_BASICS.md](docs/PYTHON_BASICS.md) explains the Python the exercises need. What's left to do is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Status
 
@@ -57,7 +57,8 @@ genai-learning-lab/
 │   ├── processed/    # cleaned or split text made from raw/ (not committed)
 │   └── chroma/       # the vector store, created once the retriever runs (not committed)
 ├── docs/             # guides for each step, and the roadmap
-├── notebooks/        # Jupyter notebooks for trying ideas
+│   └── PYTHON_BASICS.md  # the Python the exercises need, explained
+├── notebooks/        # Jupyter notebooks: one concept notebook per step (01 to 04)
 ├── src/rag_lab/      # the reusable Python code (the "real" program)
 ├── tests/            # automatic checks that the code in src/ works
 ├── LEARNING.md       # how the project is organised, with AS400 and Alteryx analogies
@@ -173,6 +174,38 @@ For a URL ending in `.pdf`, the download is checked before it's saved: if the si
 ```
 
 Only add documents that are publicly available, and record their terms in `licence_note`: what use is allowed, and how much may be quoted.
+
+## Notebooks and saved outputs
+
+A Jupyter notebook (`.ipynb` file) saves more than your code. Each cell's **output** (printed text, tables, error messages) is stored inside the same file, so committing the notebook commits the output too. On a public repository, anyone can read it.
+
+| | |
+|---|---|
+| **Plain meaning** | The notebook file carries the results of its last run, not only the code. |
+| **AS400 analogy** | As if a source member kept the spooled output of its last test run inside it. Promote the member, and whatever that run printed (customer records, library paths, a password in a job log) goes with it. |
+| **Alteryx analogy** | Like exporting a workflow as a package (`.yxzp`) with its input files bundled in: you meant to share the workflow, but the data travels with it. |
+
+What can end up in an output:
+
+- **Document text.** A cell that prints chunks of BCBS 239 saves that text in the file. The BIS terms allow only limited extracts (see `data_sources.json`).
+- **File paths.** Error messages often show your home folder, such as `/home/<your-user>/...`.
+- **Keys.** A key printed while debugging stays in the file even after you delete the `print`.
+
+**Before committing a notebook, clear its outputs.** In JupyterLab, use **Edit → Clear Outputs of All Cells**, then save. In VS Code, click **Clear All Outputs** in the notebook toolbar, then save.
+
+To have Git do it for you, install `nbstripout` once in the project folder, with the virtual environment switched on:
+
+```bash
+pip install nbstripout
+```
+
+```bash
+nbstripout --install
+```
+
+From then on, Git strips outputs from notebooks as they are committed. Your copy on disk keeps its outputs, so you can still see them.
+
+The notebooks already in `notebooks/` contain a few short outputs from their examples: short sentences written for the notebooks (not text from the PDF), numbers and fake model replies. There are no paths or keys in them, so they are left as they are.
 
 ## Limitations and responsible use
 

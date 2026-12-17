@@ -112,6 +112,8 @@ Right now they fail with `NotImplementedError: TODO: learner implements this`. T
 
 ## Recommended order
 
+**Python you'll need** (from [PYTHON_BASICS.md](PYTHON_BASICS.md)): [slicing and `range`](PYTHON_BASICS.md#slicing-and-rangestart-stop-step) for the chunk loop, [exceptions](PYTHON_BASICS.md#exceptions-raise-try--except) for the `ValueError` checks, [type hints](PYTHON_BASICS.md#type-hints-labels-not-rules) to read the signatures, [pytest tools](PYTHON_BASICS.md#pytest-tools-parametrize-fixtures-tmp_path-monkeypatch) for `parametrize` and `monkeypatch` in the tests, and [how to read a pytest failure](PYTHON_BASICS.md#how-to-read-a-pytest-failure).
+
 1. **Read** `chunker.py`'s docstring and `tests/test_chunker.py`. Work through the `abcdefghij` example on paper first.
 2. **Validation first:** write the `ValueError` checks. Make the two `test_rejects_...` tests pass.
 3. **Empty text:** make `test_empty_text_gives_empty_list` pass.

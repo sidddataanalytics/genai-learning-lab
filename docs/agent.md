@@ -124,6 +124,8 @@ Right now they fail with `NotImplementedError: TODO: learner implements this`. T
 
 ## Recommended order
 
+**Python you'll need** (from [PYTHON_BASICS.md](PYTHON_BASICS.md)): [exceptions](PYTHON_BASICS.md#exceptions-raise-try--except) for the calculator's `ValueError` and for catching tool errors, [`lambda`](PYTHON_BASICS.md#lambda-a-one-line-function-with-no-name) for wrapping `search_documents`, [reading a small class](PYTHON_BASICS.md#reading-a-small-class-in-a-test) for `ScriptedLLM` in the tests, [pytest tools](PYTHON_BASICS.md#pytest-tools-parametrize-fixtures-tmp_path-monkeypatch) for `parametrize`, and [how to read a pytest failure](PYTHON_BASICS.md#how-to-read-a-pytest-failure).
+
 1. **Read** the docstrings in `tools.py` and `agent.py`, and work through the worked example above on paper.
 2. **`search_documents`** first: it's the simplest. Make the three `test_search_documents_...` tests pass.
 3. **`calculator`, safety first:** make `test_calculator_rejects_bad_input` pass for `""`, `"abc"` and `"__import__('os')"` by checking the characters. Then handle `"2 ** 3"`.
