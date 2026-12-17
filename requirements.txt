@@ -5,6 +5,7 @@ python-dotenv>=1.0   # reads API keys from a local .env file (never committed)
 
 # RAG libraries: add them one at a time as each topic comes up in the course,
 # so you know why each one is here.
-# pypdf              # read text out of PDF files
+requests>=2.31      # download files from the internet (used by rag_lab.download)
+pypdf>=4.0          # read text out of PDF files
 # sentence-transformers  # turn text into embeddings (number vectors)
 # chromadb           # a vector database to store and search embeddings

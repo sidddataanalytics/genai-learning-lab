@@ -93,4 +93,51 @@ A notebook (`.ipynb` file) is made of **cells**. You run one cell at a time and 
 
 ## Why the libraries are commented out in `requirements.txt`
 
-For now only three tools are active: `pytest` (tests), `jupyterlab` (notebooks) and `python-dotenv` (reads `.env`). The RAG libraries are listed but commented out with `#`. Switch each one on when the course reaches that topic, so you always know why each library is there.
+The RAG libraries are listed but commented out with `#`. Switch each one on when the course reaches that topic, so you always know why each library is there. So far two are switched on, for the download step: `requests` (fetches files from the internet) and `pypdf` (reads text out of PDFs).
+
+---
+
+## Step 1: downloading the documents (`src/rag_lab/download.py`)
+
+| | |
+|---|---|
+| **Plain meaning** | Fetch the public documents, keep the originals, and turn each PDF into plain text that later steps can read. |
+| **AS400 analogy** | A nightly batch job that receives files from outside, copies each one into a staging PF as received, then a second program converts it into a flat file the rest of the system can read. |
+| **Alteryx analogy** | The Download tool followed by an Input Data tool and a Data Cleansing tool: the very first tools on the canvas, before any analysis. |
+
+### Where it sits in the RAG flow
+
+This is the start of the **"prepare once"** part from the big picture above:
+
+```
+data_sources.json ─► download ─► data/raw/*.pdf ─► pdf_to_text ─► data/processed/*.txt ─► (next: split into chunks)
+```
+
+An LLM can't search a PDF directly. The flow needs plain text first, so this step does that one job, and the next step (chunking) starts from the `.txt` files.
+
+### The four functions
+
+Each function does one job, like one tool on an Alteryx canvas or one subprocedure in an RPG program:
+
+| Function | What it does | Analogy |
+|---|---|---|
+| `load_sources(path)` | Reads `data_sources.json`, the list of documents to fetch, and checks each entry has `name`, `url` and `licence_note`. | Reading a control file, or a Text Input tool holding the list of URLs. |
+| `download_source(source, out_dir)` | Saves one file into `data/raw/`. If it's already there, it skips it. | A job that checks whether today's file was already received before fetching it again. |
+| `pdf_to_text(pdf_path)` | Returns the text of a PDF as a list, one item per page. | Converting a spooled file into a flat file, page by page. |
+| `save_clean_text(pages, name, out_dir)` | Lightly tidies the text and writes `data/processed/<name>.txt`, with a `--- page N ---` line before each page. | An Output Data tool writing the cleaned result. |
+
+`main()` runs those four for every source. You start it with `python -m rag_lab.download`. The `-m` means "run this module from the installed package", much like `CALL PGM(...)` runs a compiled program by name.
+
+### Ideas worth noticing
+
+- **Safe to re-run.** Because existing files are skipped, running the command twice gives the same result and doesn't download again. Batch jobs are designed the same way, so a restart after a failure doesn't duplicate work. (The technical word is *idempotent*.)
+- **Raw stays raw.** The PDF in `data/raw/` is never changed. If you improve the cleaning later, just delete `data/processed/` and run again.
+- **Pages are kept.** The page markers let a later step say "this answer came from page 12", which matters when you need to check an answer against a regulation.
+- **Sources are data, not code.** To add a document you edit `data_sources.json`, not the Python. That's like adding a row to a control table instead of changing the program.
+
+### How the tests avoid the internet
+
+`tests/test_download.py` never downloads anything. Tests that depend on a website would fail whenever the site is slow or down, which tells you nothing about *your* code.
+
+- To test downloading, the test swaps `requests.get` for a fake that returns a few made-up bytes. pytest's `monkeypatch` does the swap for one test only. In AS400 terms, it's like pointing a program at a test library containing a stub instead of the real one.
+- To test PDF reading, the test builds a tiny two-page PDF inside a temporary folder (`tmp_path`), then checks the text comes back page by page.
