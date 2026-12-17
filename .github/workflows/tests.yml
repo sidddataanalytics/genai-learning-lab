@@ -1,0 +1,40 @@
+# Runs the test suite on GitHub for every push and pull request.
+#
+# NOTE: several modules in src/rag_lab/ are still stubs: their functions
+# only raise NotImplementedError("TODO: learner implements this"). Their
+# tests are EXPECTED TO FAIL until each module is implemented, so this
+# check shows as failing for now. A failure in test_download.py or
+# test_smoke.py, which cover working code, is a real problem.
+# tests/test_retriever.py is skipped while chromadb is commented out in
+# requirements.txt. See docs/ROADMAP.md for what's left to do.
+
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries and the rag_lab package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Run the tests
+        run: pytest -v
